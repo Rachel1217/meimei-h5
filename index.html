@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta property="og:title" content="蓉点儿618医美选购指南">
+    <meta property="og:description" content="618大促团购卡项推荐，加微信领3%返现">
+    <meta property="og:image" content="">
+    <title>蓉点儿618医美选购指南</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #faf8fb;
+            color: #333;
+            padding-bottom: 80px;
+        }
+
+        /* 顶部横幅 */
+        .header {
+            background: linear-gradient(135deg, #f8e8f0, #ece4f6);
+            padding: 24px 16px 16px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 20px;
+            color: #6b3a6b;
+            margin-bottom: 4px;
+        }
+        .header p {
+            font-size: 13px;
+            color: #8a6a8a;
+        }
+
+        /* 筛选器 */
+        .filter-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #fff;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0e8f0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .filter-section {
+            margin-bottom: 10px;
+        }
+        .filter-section:last-child {
+            margin-bottom: 0;
+        }
+        .filter-label {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 6px;
+        }
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-btn {
+            padding: 5px 12px;
+            border-radius: 16px;
+            border: 1px solid #e8dce8;
+            background: #fff;
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn.active {
+            background: #f3e6f8;
+            border-color: #c9a0d8;
+            color: #7b3a9e;
+        }
+
+        /* 卡项列表 */
+        .card-list {
+            padding: 12px 16px;
+        }
+        .card-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #f5eef5;
+        }
+        .card-item.hidden {
+            display: none;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        .card-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+        .card-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: #f8e0f0;
+            color: #c04080;
+            white-space: nowrap;
+        }
+        .card-badge.recommend {
+            background: #e8f0ff;
+            color: #4070c0;
+        }
+        .card-price {
+            margin-bottom: 10px;
+        }
+        .price-original {
+            font-size: 13px;
+            color: #999;
+            text-decoration: line-through;
+            margin-right: 8px;
+        }
+        .price-current {
+            font-size: 20px;
+            font-weight: 700;
+            color: #e04080;
+        }
+        .price-unit {
+            font-size: 13px;
+            color: #e04080;
+        }
+        .card-detail {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            padding: 10px;
+            background: #fdf8fd;
+            border-radius: 8px;
+        }
+        .card-gift {
+            font-size: 12px;
+            color: #9b59b6;
+            padding: 6px 10px;
+            background: #faf0ff;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .card-reason {
+            font-size: 13px;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* 底部引导条 */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #9b59b6, #c04080);
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 200;
+        }
+        .bottom-bar-text {
+            color: #fff;
+            font-size: 14px;
+        }
+        .bottom-bar-btn {
+            background: #fff;
+            color: #9b59b6;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* 弹窗 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 300;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            width: 280px;
+        }
+        .modal-content h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #333;
+        }
+        .modal-content .wechat-id {
+            font-size: 18px;
+            font-weight: 600;
+            color: #9b59b6;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: #faf0ff;
+            border-radius: 8px;
+        }
+        .modal-content .copy-btn {
+            background: linear-gradient(135deg, #9b59b6, #c04080);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+        .modal-content .close-btn {
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .copy-toast {
+            display: none;
+            font-size: 12px;
+            color: #4caf50;
+            margin-top: 4px;
+        }
+
+        /* 一般卡项折叠区 */
+        .section-title {
+            font-size: 14px;
+            color: #999;
+            padding: 16px 16px 8px;
+        }
+        .collapse-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            color: #9b59b6;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .collapse-toggle::after {
+            content: " ▼";
+            font-size: 10px;
+            margin-left: 4px;
+        }
+        .collapse-toggle.expanded::after {
+            content: " ▲";
+        }
+        .collapsed-cards {
+            display: none;
+            padding: 0 16px;
+        }
+        .collapsed-cards.show {
+            display: block;
+        }
+
+        .no-result {
+            text-align: center;
+            padding: 40px 16px;
+            color: #999;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>蓉点儿618医美选购指南</h1>
+    <p>直白美学 · 618大促团购卡项推荐</p>
+</div>
+
+<div class="filter-bar">
+    <div class="filter-section">
+        <div class="filter-label">肤质</div>
+        <div class="filter-options" data-group="skin">
+            <div class="filter-btn" data-value="dry">干皮</div>
+            <div class="filter-btn" data-value="oily">油皮</div>
+            <div class="filter-btn" data-value="sensitive">敏皮</div>
+        </div>
+    </div>
+    <div class="filter-section">
+        <div class="filter-label">需求（可多选）</div>
+        <div class="filter-options" data-group="need">
+            <div class="filter-btn" data-value="抗衰">抗衰</div>
+            <div class="filter-btn" data-value="美白">美白</div>
+            <div class="filter-btn" data-value="控油">控油</div>
+            <div class="filter-btn" data-value="修护">修护</div>
+            <div class="filter-btn" data-value="淡斑">淡斑</div>
+            <div class="filter-btn" data-value="祛痘">祛痘</div>
+        </div>
+    </div>
+    <div class="filter-section">
+        <div class="filter-label">预算</div>
+        <div class="filter-options" data-group="budget">
+            <div class="filter-btn" data-value="1000">1000以下</div>
+            <div class="filter-btn" data-value="3000">1000-3000</div>
+            <div class="filter-btn" data-value="6000">3000-6000</div>
+            <div class="filter-btn" data-value="9999">6000以上</div>
+        </div>
+    </div>
+</div>
+
+<div class="section-title">主推卡项</div>
+<div class="card-list" id="mainCards"></div>
+
+<div class="no-result" id="noResult">没有找到匹配的卡项，试试调整筛选条件</div>
+
+<div class="bottom-bar">
+    <span class="bottom-bar-text">加蓉点儿微信，领3%返现 + 一对一答疑</span>
+    <button class="bottom-bar-btn" onclick="showModal()">加微信</button>
+</div>
+
+<div class="modal-overlay" id="modal" onclick="hideModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h3>加蓉点儿微信</h3>
+        <p style="font-size:13px;color:#666;margin-bottom:12px;">领3%返现 + 一对一选卡答疑</p>
+        <div class="wechat-id" id="wechatId">rongdianer555</div>
+        <button class="copy-btn" onclick="copyWechat()">复制微信号</button>
+        <div class="copy-toast" id="copyToast">已复制到剪贴板</div>
+        <button class="close-btn" onclick="hideModal()">关闭</button>
+    </div>
+</div>
+
+<script>
+// 项目库数据
+const projects = [
+    { name: "超光子", category: "光电", dry: true, oily: true, sensitive: true, effects: ["抗衰", "美白", "修护"] },
+    { name: "超皮秒", category: "光电", dry: true, oily: true, sensitive: false, effects: ["美白", "淡斑"] },
+    { name: "Fotona4D", category: "光电", dry: true, oily: true, sensitive: true, effects: ["抗衰", "美白"] },
+    { name: "Fotona 4D", category: "光电", dry: true, oily: true, sensitive: true, effects: ["抗衰", "美白"] },
+    { name: "黄金微针", category: "光电", dry: false, oily: true, sensitive: true, effects: ["抗衰", "控油", "祛痘"] },
+    { name: "铂金超声炮", category: "光电", dry: true, oily: true, sensitive: true, effects: ["抗衰"] },
+    { name: "乐普童颜水光", category: "水光", dry: true, oily: true, sensitive: true, effects: ["抗衰"] },
+    { name: "舒颜长效水光", category: "水光", dry: true, oily: true, sensitive: true, effects: ["保湿", "修护"] },
+    { name: "功效水光", category: "水光", dry: true, oily: true, sensitive: true, effects: ["抗衰", "美白", "修护"] },
+    { name: "超能丽", category: "光电", dry: true, oily: true, sensitive: true, effects: ["美白", "修护"] }
+];
+
+// 卡项数据
+const cards = [
+    {
+        id: "KA001",
+        name: "618一卡通",
+        detail: "5选1：超光子×4 / 超皮秒×2 / Fotona4D / 黄金微针 / 乐普童颜水光\n固定：舒颜长效水光×1 + 超光子×1",
+        originalPrice: 1680,
+        price: 1680,
+        gift: "未达标",
+        level: "主推",
+        reason: "入门首选，5选1灵活搭配，性价比最高",
+        projects: ["超光子", "超皮秒", "Fotona4D", "黄金微针", "乐普童颜水光", "舒颜长效水光"]
+    },
+    {
+        id: "KA002",
+        name: "光电自由卡",
+        detail: "光电3次（黄金微针/Fotona4D任选）+ 功效水光1次（5选1）",
+        originalPrice: 3999,
+        price: 3799,
+        gift: "满3500赠超光子+杜莎小红瓶",
+        level: "主推",
+        reason: "光电+水光组合，抗衰控油一步到位",
+        projects: ["黄金微针", "Fotona4D", "功效水光"]
+    },
+    {
+        id: "KA009",
+        name: "铂金炮体验卡",
+        detail: "铂金超声炮1+1（完整版+青春版）",
+        originalPrice: 1999,
+        price: 1999,
+        gift: "未达标",
+        level: "主推",
+        reason: "超声炮入门体验价，紧致提升看得见",
+        projects: ["铂金超声炮"]
+    },
+    {
+        id: "KA010",
+        name: "水光自由卡",
+        detail: "功效水光6次（7选1）",
+        originalPrice: 3280,
+        price: 3080,
+        gift: "满2000赠超光子/超能丽",
+        level: "主推",
+        reason: "水光刚需囤货首选，6次够用半年",
+        projects: ["功效水光"]
+    }
+];
+
+// 筛选状态
+let filters = { skin: null, needs: [], budget: null };
+
+// 渲染卡片
+function renderCards() {
+    const container = document.getElementById('mainCards');
+    container.innerHTML = '';
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const visible = matchFilter(card);
+        if (visible) visibleCount++;
+
+        const el = document.createElement('div');
+        el.className = 'card-item' + (visible ? '' : ' hidden');
+        el.innerHTML = `
+            <div class="card-header">
+                <span class="card-name">${card.name}</span>
+                <span class="card-badge${card.level === '推荐' ? ' recommend' : ''}">${card.level}</span>
+            </div>
+            <div class="card-price">
+                ${card.originalPrice !== card.price ? `<span class="price-original">¥${card.originalPrice}</span>` : ''}
+                <span class="price-unit">¥</span><span class="price-current">${card.price}</span>
+            </div>
+            <div class="card-detail">${card.detail.replace(/\n/g, '<br>')}</div>
+            ${card.gift && card.gift !== '未达标' ? `<div class="card-gift">🎁 ${card.gift}</div>` : ''}
+            <div class="card-reason">💡 ${card.reason}</div>
+        `;
+        container.appendChild(el);
+    });
+
+    document.getElementById('noResult').style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+// 筛选匹配逻辑
+function matchFilter(card) {
+    const hasFilter = filters.skin || filters.needs.length > 0 || filters.budget;
+    if (!hasFilter) return true;
+
+    // 预算筛选
+    if (filters.budget) {
+        const b = parseInt(filters.budget);
+        if (b === 1000 && card.price >= 1000) return false;
+        if (b === 3000 && (card.price < 1000 || card.price > 3000)) return false;
+        if (b === 6000 && (card.price < 3000 || card.price > 6000)) return false;
+        if (b === 9999 && card.price < 6000) return false;
+    }
+
+    // 肤质+需求筛选：卡内项目中至少有一个匹配
+    if (filters.skin || filters.needs.length > 0) {
+        const cardProjects = projects.filter(p => card.projects.includes(p.name));
+        const matched = cardProjects.some(p => {
+            let skinOk = true;
+            if (filters.skin === 'dry') skinOk = p.dry;
+            if (filters.skin === 'oily') skinOk = p.oily;
+            if (filters.skin === 'sensitive') skinOk = p.sensitive;
+
+            let needOk = true;
+            if (filters.needs.length > 0) {
+                needOk = filters.needs.some(n => p.effects.includes(n));
+            }
+            return skinOk && needOk;
+        });
+        if (!matched) return false;
+    }
+
+    return true;
+}
+
+// 筛选器交互
+document.querySelectorAll('.filter-options').forEach(group => {
+    const groupName = group.dataset.group;
+    group.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (groupName === 'need') {
+                btn.classList.toggle('active');
+                filters.needs = Array.from(group.querySelectorAll('.filter-btn.active')).map(b => b.dataset.value);
+            } else {
+                const wasActive = btn.classList.contains('active');
+                group.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                if (!wasActive) {
+                    btn.classList.add('active');
+                    filters[groupName === 'skin' ? 'skin' : 'budget'] = btn.dataset.value;
+                } else {
+                    filters[groupName === 'skin' ? 'skin' : 'budget'] = null;
+                }
+            }
+            renderCards();
+        });
+    });
+});
+
+// 微信弹窗
+function showModal() { document.getElementById('modal').classList.add('show'); }
+function hideModal(e) {
+    if (!e || e.target === document.getElementById('modal'))
+        document.getElementById('modal').classList.remove('show');
+}
+function copyWechat() {
+    const id = document.getElementById('wechatId').textContent;
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(id);
+    } else {
+        const ta = document.createElement('textarea');
+        ta.value = id;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+    }
+    const toast = document.getElementById('copyToast');
+    toast.style.display = 'block';
+    setTimeout(() => toast.style.display = 'none', 2000);
+}
+
+// 初始渲染
+renderCards();
+</script>
+
+</body>
+</html>
